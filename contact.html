@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — JobConnections</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06122b;
+      --surface: rgba(255,255,255,0.06);
+      --surface-strong: rgba(255,255,255,0.14);
+      --text: #e7eef8;
+      --muted: #a7b4d1;
+      --accent: #5b9cff;
+      --accent-strong: #ff5f85;
+      --shadow: 0 24px 60px rgba(0,0,0,0.28);
+      --max-width: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: 'Inter', Arial, sans-serif; font-size: 0.92rem; color: var(--text); background: radial-gradient(circle at top, rgba(83,120,238,0.18), transparent 32%), linear-gradient(180deg,#09122b 0%,#06122b 100%); }
+    a { color: inherit; text-decoration: none; }
+    .page-wrapper { max-width: var(--max-width); margin: 0 auto; padding: 0 24px 48px; }
+   .topbar{background:#122042;padding:6px 0;border-bottom:3px solid rgba(74,120,240,0.06)}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;padding:6px 30px}
+    .topbar .license{color:#cfe3ff;font-size:13px;display:flex;align-items:center;gap:12px;font-weight:600}
+    .topbar .inquire{background:linear-gradient(90deg,#ff6b93,#ff7a5f);padding:8px 14px;border-radius:12px;color:white;font-weight:700;text-decoration:none}
+
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(5,12,30,0.85), rgba(5,12,30,0.6));backdrop-filter:blur(6px);transition: background .25s ease, box-shadow .25s ease;}
+    header:hover{box-shadow:0 18px 40px rgba(0,0,0,0.18);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 30px;border-top:3px solid rgba(74,120,240,0.04)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:84px;height:34px;background:#fff;border-radius:6px;padding:4px;color:#071026;font-weight:700;display:flex;align-items:center;justify-content:center}
+    nav ul{Display:flex;gap:28px;list-style:none;margin:0;padding:0}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:700;letter-spacing:0.6px;position:relative;transition:color .3s ease, transform .3s ease;}
+    nav a::after{content:'';position:absolute;left:50%;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,#5b9cff,#ff5f85);border-radius:999px;transform:translateX(-50%);transition:width .3s ease, opacity .3s ease;opacity:0;}
+    nav a:hover{color:#fff;transform:translateY(-2px);}
+    nav a:hover::after{width:calc(100% + 8px);opacity:1;}
+    .cta{background:linear-gradient(90deg,#2b6df6,#7a4bff);padding:10px 18px;border-radius:12px;color:white;font-weight:700;box-shadow:0 6px 18px rgba(43,109,246,0.18)}
+    a { color: inherit; }
+    .page-wrapper { max-width: var(--max-width); margin: 0 auto; padding: 0 24px 48px; }
+
+      .top-header{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      height:58px;
+      padding:0 20px;
+      gap:16px;
+      position:sticky;
+      top:0;
+      z-index:60;
+    }
+    .left-side{
+      display:flex;
+      align-items:center;
+      background:#2444a6;
+      height:100%;
+      padding:0 18px;
+      gap:14px;
+      flex:0 0 auto;
+      padding-right:30px ;
+    }
+    .license{
+      color:#fff;
+      font-size:13px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+      .license-label{
+      display:flex;
+      align-items:center;
+      gap:1px;
+      font-size: 11px;
+    }
+
+    .license-number{
+      color:#f3c65e;
+      font-weight:700;
+      white-space:nowrap;
+      font-size: 11px;
+    }
+
+    .inquire-btn{
+      text-decoration:none;
+      background:linear-gradient(to right,#ff4f87,#ff6b6b);
+      color:#fff;
+      padding:5px 15px;
+      border-radius:7px;
+      font-weight:600;
+      font-size:12px;
+      transition:.3s;
+    }
+
+    .inquire-btn:hover{
+      transform:translateY(-2px);
+    }
+       .logo-section{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex:0 0 auto;
+      padding-left:10px;
+    }
+
+    .logo-box{
+      width:112px;
+      height:46px;
+      background-color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      border:none;
+    }
+
+    .logo-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border:none;
+    }
+     .company-name h1{
+      color:#fff;
+      font-size:16px;
+      font-family: Georgia, serif;
+      font-weight:700;
+    }
+
+    .company-name p{
+      color:#c3a75e;
+      letter-spacing:1px;
+      font-size:9px;
+      margin-top:3px;
+      font-weight:750;
+    }
+    nav{
+      display:flex;
+      align-items:center;
+      gap:32px;
+      margin-left:auto;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#d8d8d8;
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:1px;
+      position:relative;
+      transition:color .3s ease, transform .3s ease;
+    }
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:50%;
+      bottom:-6px;
+      width:0;
+      height:2px;
+      background:linear-gradient(90deg,#5b9cff,#ff5f85);
+      border-radius:999px;
+      transform:translateX(-50%);
+      transition:width .3s ease, opacity .3s ease;
+      opacity:0;
+    }
+
+    nav a:hover{
+      color:#fff;
+      transform: translateY(-2px);
+    }
+    nav a:hover::after{
+      width:calc(100% + 8px);
+      opacity:1;
+    }
+
+    .divider{
+      width:1px;
+      height:32px;
+      background:rgba(255,255,255,.2);
+    }
+
+    .contact-btn{
+      text-decoration:none;
+      background:linear-gradient(to right,#3762ff,#ff5d8f);
+      color:#fff;
+      padding:7px 9px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:12px;
+    }
+    .hero { position:relative; overflow:hidden; border-radius:30px; margin: 40px auto 32px; padding: 70px 30px; min-height:280px; display:flex; align-items:center; justify-content:center; text-align:center; background: linear-gradient(180deg, rgba(4,16,45,.82) 0%, rgba(4,16,45,.94) 100%), url('job.webp') center/cover no-repeat; }
+    .hero h2 { margin:0 0 14px; font-size:13px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(255,255,255,0.8); }
+    .hero h1 { margin:0; font-size:clamp(2.5rem, 4vw, 3.6rem); line-height:1.05; font-weight:800; color:#fff; max-width:860px; }
+    .hero p { margin:18px auto 0; max-width:680px; color:rgba(255,255,255,0.82); font-size:1rem; line-height:1.75; }
+
+    .contact-panel { display:grid; grid-template-columns:1.1fr .9fr; gap:32px; margin-top:24px; }
+    .info-card, .form-card { border-radius:26px; background: #ECECEC; box-shadow: 0 24px 60px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.08); }
+    .info-card { padding:40px; }
+    .info-card h2 { margin:0 0 18px; font-size:2.4rem; color:#0f172a; }
+    .info-card p { margin:0 0 26px; color:#475569; line-height:1.85; font-size:1rem; }
+    .info-list { display:grid; gap:16px; }
+    .info-item strong { display:block; font-size:0.92rem; color:#ffc57b; margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; }
+    .info-item span { display:block; color:#475569; line-height:1.8; }
+    .info-item span + span { margin-top:8px; }
+    .social-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
+    .social-links a { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:12px; background: #f3f4f6; color:#0f172a; font-weight:700; text-decoration:none; border:1px solid rgba(0,0,0,0.06); box-shadow: 0 6px 12px rgba(0,0,0,0.04); transition: transform .15s ease, box-shadow .15s ease; }
+    .social-links a:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.08); }
+    .map-card { margin-top:30px; border-radius:24px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); }
+    .map-card iframe { width:100%; height:320px; border:0; }
+
+    .form-card { padding:38px; }
+    .form-card h2 { margin:0 0 22px; font-size:2.1rem; color:#0f172a; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.94rem; font-weight:700; color:#0f172a; margin-bottom:8px; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; border-radius:16px; border:1px solid rgba(0,0,0,0.08); background: #f3f4f6; color:#0f172a; padding:14px 16px; font-size:0.95rem; }
+    .form-group textarea { min-height:140px; resize:vertical; }
+    .form-group select { appearance:none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23d8e4ff" d="M7 10l5 5 5-5z"/></svg>'); background-repeat:no-repeat; background-position:right 16px center; background-size:16px; }
+    .submit-btn { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:16px 0; border-radius:16px; border:none; background: linear-gradient(90deg,#c62828,#ef5350); color:#fff; font-size:1rem; font-weight:800; letter-spacing:0.04em; cursor:pointer; transition: transform .2s ease, opacity .2s ease; }
+    .submit-btn:hover { transform: translateY(-1px); opacity:0.98; }
+    .home-link { display:inline-flex; margin-top:24px; color:#b6d5ff; font-weight:600; }
+
+    .footer { background:#06122e; padding:44px 0 28px; color: var(--muted); }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,minmax(150px,1fr)); gap:24px; max-width:var(--max-width); margin:0 auto; padding:0 24px; }
+    .footer-brand img { max-width:140px; margin-bottom:16px; display:block; }
+    .footer-title { margin-bottom:16px; color:#f8fbff; font-weight:700; font-size:0.98rem; }
+    .footer p, .footer a { margin:10px 0 0; color:var(--muted); font-size:0.95rem; text-decoration:none; }
+    .footer a:hover { color:#fff; }
+    .footer-bottom { margin-top:32px; border-top:1px solid rgba(255,255,255,0.08); padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; color:#9fb4d2; font-size:13px; }
+    .footer-bottom p { margin:0; }
+
+    @media (max-width:980px) { .contact-panel { grid-template-columns:1fr; } .hero { padding: 56px 22px; } }
+    @media (max-width:760px) { .nav { width:100%; justify-content:center; } .footer-grid { grid-template-columns:1fr; } }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease-out, transform .7s ease-out;
+      will-change: opacity, transform;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll,
+      .animate-on-scroll.visible {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    .card,
+    .job-card,
+    .testimonial,
+    .story-card,
+    .section-panel,
+    .glass,
+    .branch-card,
+    .info-card,
+    .form-card,
+    .logo-box,
+    .baner-container,
+    .about-grid,
+    .contact-card {
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+      will-change: transform, box-shadow;
+    }
+
+    .card:hover,
+    .job-card:hover,
+    .testimonial:hover,
+    .story-card:hover,
+    .section-panel:hover,
+    .glass:hover,
+    .branch-card:hover,
+    .info-card:hover,
+    .form-card:hover,
+    .logo-box:hover,
+    .baner-container:hover,
+    .about-grid:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.22);
+    }
+
+  </style>
+</head>
+<body>
+   <header>
+  <div class="top-header">
+
+    <div class="left-side">
+      <div class="license">
+        <div class="license-label">💻 DMW License No.:</div>
+        <div class="license-number">DMW-614-LB-05152025-R</div>
+      </div>
+
+      <a href="#" class="inquire-btn">INQUIRE NOW</a>
+    </div>
+
+    <div class="logo-section">
+      <div class="logo-box">
+        <img src="Job Connection Logo.png" alt="Logo">
+      </div>
+
+      <div class="company-name">
+        <h1>JobConnections</h1>
+        <p>INTERNATIONAL MANPOWER SERVICES</p>
+      </div>
+    </div>
+   <!-- RIGHT -->
+    <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="branches.html">BRANCHES</a>
+    <a href="services.html">SERVICES</a>
+    <a href="contact.html">CONTACT</a>
+
+      <div class="divider"></div>
+
+      <a href="Request.html" class="contact-btn">REQUEST ASSISTANCE</a>
+    </nav>
+
+  </div>
+</header>
+  <main class="page-wrapper">
+    <section class="hero animate-on-scroll">
+      <div>
+        <h2>Contact</h2>
+        <h1>Let's make your staffing plans move forward.</h1>
+        <p>Reach out to our team today for tailored recruitment support, licensing guidance, and end-to-end manpower solutions across the Philippines and overseas.</p>
+      </div>
+    </section>
+
+    <section class="contact-panel animate-on-scroll">
+      <div class="info-card animate-on-scroll">
+        <h2>Contact Information</h2>
+        <p>Our team is ready to help you find the right candidates, answer your questions, and support your hiring process from application to deployment.</p>
+        <div class="info-list">
+          <div class="info-item">
+            <strong>Head Office</strong>
+            <span>No. 82 Door C Gordiel Bldg., Corrales Ave., Cagayan De Oro City</span>
+          </div>
+          <div class="info-item">
+            <strong>Regional Branches</strong>
+            <span>Tubod Lanao Branch • AAQ Bldg., Crossing Tubod, Lanao Del Norte</span>
+            <span>Bayugan Agusan Del Sur • QuiReQuiRe Bldg., P-3, Taglatawan</span>
+            <span>Talisay Cebu • Gee Ann Square Mall, Nonoc Tabunok</span>
+          </div>
+          <div class="info-item">
+            <strong>Phone</strong>
+            <span>+63 883 238 7377</span>
+          </div>
+          <div class="info-item">
+            <strong>Email</strong>
+            <span>contact@thejobconnections.xyz</span>
+          </div>
+          <div class="info-item">
+            <strong>Follow Us</strong>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">F</a>
+              <a href="#" aria-label="Instagram">I</a>
+              <a href="#" aria-label="Twitter">T</a>
+              <a href="#" aria-label="LinkedIn">L</a>
+              <a href="#" aria-label="YouTube">Y</a>
+            </div>
+          </div>
+        </div>
+        <div class="map-card">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126522.4963011201!2d123.70352662685926!3d8.48394576877375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3271e70fba913ccf%3A0x9b10d4535c39eff7!2sCagayan%20De%20Oro%20City!5e0!3m2!1sen!2sph!4v1715000000000!5m2!1sen!2sph" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card animate-on-scroll">
+        <h2>Send a Message</h2>
+        <div class="form-group">
+          <label for="first-name">First Name</label>
+          <input type="text" id="first-name" placeholder="First Name">
+        </div>
+        <div class="form-group">
+          <label for="last-name">Last Name</label>
+          <input type="text" id="last-name" placeholder="Last Name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Email Address">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="Phone Number">
+        </div>
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service">
+            <option selected disabled>Select Service</option>
+            <option>Recruitment & Placement</option>
+            <option>Manpower Outsourcing</option>
+            <option>Licensing / Compliance</option>
+            <option>Candidate Support</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us how we can help."></textarea>
+        </div>
+        <button class="submit-btn" type="button">Submit Request</button>
+       
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer animate-on-scroll">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Job Connection Logo.png" alt="JobConnections Logo">
+        <p>Developed by Yaramay 2026</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <p>Opening Hours: Monday – Friday 8am – 9pm</p>
+        <p>Branch Manager: Jowena Mendaros Mauricio</p>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <p><a href="mailto:contact@thejobconnections.xyz" style="color:var(--muted);text-decoration:none;">Email: contact@thejobconnections.xyz</a></p>
+        <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Landline: +63 883 238 7377</a></p>
+         <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Globe: 0953 855 3674</a></p>
+          <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Smart: 0968 685 0420</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Address</div>
+        <p>No. 82 Door C Gordiel Bldg., Corrales Ave., Cagayan De Oro City</p>
+        <p>Tubod Lanao Branch: AAQ Bldg., Crossing Tubod, Lanao Del Norte</p>
+        <p>Bayugan Agusan Del Sur: 2F, QuireQuire Bldg., P-3, Taglatawan, Bayugan City, Agusan Del Sur
+          <p>Talisay, Cebu: Dor #2 and #3, 2F Gee Ann Square Mall, Nonoc Tabunok, Talisay City, Cebu</p>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The JobConnections International Manpower Services, Inc. All rights reserved.</p>
+      <p>Developed with care for Filipino workers worldwide.</p>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const items = document.querySelectorAll('.animate-on-scroll');
+      if (!items.length) return;
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      items.forEach(item => observer.observe(item));
+    });
+  </script>
+</body>
+</html>

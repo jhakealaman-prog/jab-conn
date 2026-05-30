@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JobConnections — Single File UI Replica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1b34;
+      --panel:#0b1630;
+      --card:#07132a;
+      --muted:#9aa8c0;
+      --accent:#f3c268; /* gold */
+      --blue:#2b6df6;
+      --pink:#ff6b93;
+      --glass: rgba(255,255,255,0.04);
+      --radius:18px;
+      --radius-sm:12px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --glass-border: rgba(255,255,255,0.06);
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter', Arial, sans-serif;
+      background:linear-gradient(180deg,#0b1630 0%, #0b1630 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:0;
+      box-sizing:border-box;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:40px}
+
+    /* Header (two-tier: topbar + main nav) */
+    .topbar{background:#122042;padding:6px 0;border-bottom:3px solid rgba(74,120,240,0.06)}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;padding:6px 30px}
+    .topbar .license{color:#cfe3ff;font-size:13px;display:flex;align-items:center;gap:12px;font-weight:600}
+    .topbar .inquire{background:linear-gradient(90deg,#ff6b93,#ff7a5f);padding:8px 14px;border-radius:12px;color:white;font-weight:700;text-decoration:none}
+
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(5,12,30,0.85), rgba(5,12,30,0.6));backdrop-filter:blur(6px);transition: background .25s ease, box-shadow .25s ease;}
+    header:hover{box-shadow:0 18px 40px rgba(0,0,0,0.18);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 30px;border-top:3px solid rgba(74,120,240,0.04)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:84px;height:34px;background:#fff;border-radius:6px;padding:4px;color:#071026;font-weight:700;display:flex;align-items:center;justify-content:center}
+    nav ul{Display:flex;gap:28px;list-style:none;margin:0;padding:0}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:700;letter-spacing:0.6px;position:relative;transition:color .3s ease, transform .3s ease;}
+    nav a::after{content:'';position:absolute;left:50%;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,#5b9cff,#ff5f85);border-radius:999px;transform:translateX(-50%);transition:width .3s ease, opacity .3s ease;opacity:0;}
+    nav a:hover{color:#fff;transform:translateY(-2px);}
+    nav a:hover::after{width:calc(100% + 8px);opacity:1;}
+    .cta{background:linear-gradient(90deg,#2b6df6,#7a4bff);padding:10px 18px;border-radius:12px;color:white;font-weight:700;box-shadow:0 6px 18px rgba(43,109,246,0.18)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 620px;gap:20px;align-items:center;padding:70px 0 0 0}
+    .hero-left h1{font-family:'Inter', Arial, sans-serif;font-size:55px;line-height:1.02;margin:0 0 18px;color:#fff}
+    .accent{color:var(--accent)}
+    .hero-left p{color:var(--muted);max-width:540px;font-size:15px;line-height:1.7}
+    .hero-ctas{display:flex;gap:18px;margin-top:20px}
+    .btn{background:linear-gradient(90deg,var(--blue),#204BC9);padding:14px 20px;border-radius:12px;color:white;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(43,109,246,0.18)}
+    .btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.07);color:#e9f0ff}
+
+
+
+    /* Glass panel */
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:24px;padding:20px;border:1px solid var(--glass-border);backdrop-filter: blur(8px);box-shadow: 0 6px 30px rgba(6,10,30,0.6);margin-top: 40px; margin-right: 50px; width: 100%; max-width: 600px;}
+    .featured-title{font-weight:700;margin-bottom:12px}
+    .job-list{display:flex;flex-direction:column;gap:10px; width:100%;}
+    .job-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);height: 60px; width:100%;}
+      .job-item .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,#2740a6,#3b86ff);display:flex;align-items:center;justify-content:center}
+      .job-item .icon svg{width:62%;height:62%;stroke:#ffffff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .job-item .meta{flex:1; font-size: 13px;}
+    .tag{background:#18b48a;color:#0b1a17;padding:6px 10px;border-radius:12px;font-size:12px}
+
+
+
+    /* Sections */
+    section{padding:70px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#ECECEC;padding:22px;border-radius:18px;box-shadow:0 20px 40px rgba(15,23,42,0.12);}
+
+    /* Stats row */
+    .stats{display:flex;gap:18px;justify-content:space-between}
+    .stat{flex:1;background:linear-gradient(180deg,#07112b,#051226);padding:26px;border-radius:14px;text-align:center}
+    .stat h3{margin:0;font-size:28px;color:var(--accent)}
+    .stat p{margin:6px 0 0;color:var(--muted)}
+
+    /* Jobs list */
+    .jobs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));justify-content:center;gap:28px}
+    .job-card{background:#ECECEC;color:#071026;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px rgba(2,6,23,0.4);width:100%;margin:0}
+    .job-card .image-wrap{position:relative;overflow:hidden}
+    .job-card img{width:100%;height:220px;object-fit:cover;display:block}
+    .job-card .badge{position:absolute;top:16px;left:16px;background:rgba(40,83,255,0.95);color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px}
+    .job-card .status-badge{position:absolute;top:16px;right:16px;background:#15a24c;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .job-card .status-badge::before{content:'•';font-size:18px;line-height:1;display:inline-block;margin-right:4px}
+    .job-card .body{padding:18px}
+    .job-card h4{margin:0 0 10px;font-family:'Inter', Arial, sans-serif;color:#0b1530}
+    .job-card .meta-row{display:flex;flex-wrap:wrap;gap:12px;color:#6b7a92;font-size:13px;margin-bottom:14px}
+    .job-card .meta-row span{display:flex;align-items:center;gap:8px}
+    .job-card .meta-row span i{font-size:14px;color:#9aa8c0}
+    .job-card p{color:#566579;margin:0 0 16px;line-height:1.75}
+    .job-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .small-btn{padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+    .apply{background:linear-gradient(90deg,var(--blue),#5cc1ff);color:white}
+    .details{background:#07102a;color:white}
+
+    .section-panel{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:28px;padding:30px;box-shadow:0 25px 55px rgba(0,0,0,0.25);backdrop-filter:blur(14px);margin-bottom:30px;min-height:540px}
+
+    .story-section{background:rgba(15,23,47,0.95);padding:60px 0 40px;}
+    .story-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:36px;align-items:start;max-width:1200px;margin:0 auto;}
+    .story-left{padding-right:10px;}
+    .story-eyebrow{font-size:14px;color:#ff5b6f;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:16px;}
+    .story-left h2{font-family:'Inter', Arial, sans-serif;font-size:42px;margin:0 0 18px;color:#ffffff;line-height:1.08;}
+    .story-left p{color:var(--muted);font-size:16px;line-height:1.8;max-width:680px;}
+    .story-right{display:grid;gap:24px;}
+    .story-card{background:#ECECEC;border:1px solid rgba(148,163,184,0.18);border-radius:18px;padding:24px;}
+    .story-card h3{margin:0 0 14px;font-size:22px;color:#0f172a;}
+    .story-card p{margin:0;color:#475569;line-height:1.75;}
+    .story-card + .story-card{border-top:1px solid rgba(255,255,255,0.08);}
+    .story-card::after{content:'';display:block;margin-top:22px;width:100%;height:1px;background:linear-gradient(90deg,rgba(255,95,102,0.9),rgba(255,95,102,0));}
+    .story-card:last-child::after{display:none;}
+
+    .story-image img{width:450px;height:365px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.18);margin-top:24px;margin-left: 50px;margin-right: auto;display:block;}
+    .success-cta{position:relative;overflow:hidden;background-image:url('job.webp');background-size:cover;background-position:center;border-radius:24px;min-height:320px;display:flex;align-items:center;justify-content:center;color:#fff;margin:40px 0;}
+    .success-cta::before{content:'';position:absolute;inset:0;background:rgba(4,18,34,0.72);}
+    .success-cta-content{position:relative;z-index:1;text-align:center;padding:40px 24px;max-width:940px;}
+    .success-cta small{display:block;color:#93b8ff;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+    .success-cta h2{margin:0 0 20px;font-size:42px;line-height:1.05;font-family:'Inter', Arial, sans-serif;font-weight:700;}
+    .success-cta .cta-btn{background:#de2733;color:white;border:none;padding:16px 32px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(222,39,51,0.24);}
+    @media(max-width:980px){.story-grid{grid-template-columns:1fr}.story-left{padding-right:0}.story-card{padding:20px}.success-cta{min-height:auto;padding:40px 20px}.success-cta h2{font-size:32px;}}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .testimonial{background:#ECECEC;color:#071026;border-radius:12px;padding:20px}
+
+    /* Branches */
+    .branches{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .branch{background:linear-gradient(180deg,#07112b,#061226);padding:18px;border-radius:12px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:28px}
+    .contact-card{background:white;border-radius:18px;padding:22px;color:#071026}
+    .form-row{display:flex;gap:10px}
+    input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #e6eef8;font-family:inherit}
+    textarea{min-height:120px}
+
+    /* Floating chat */
+    .chat{position:fixed;right:26px;bottom:26px;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#5cc1ff);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,0.4);z-index:60}
+
+    /* Footer */
+    footer{background:#071026;padding:32px 16px;color:var(--muted);font-size:14px;}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+    .footer-brand img{max-width:120px;margin-bottom:12px;display:block;}
+    .footer-brand p,.footer-info p,.footer-contact p,.footer-address p{margin:6px 0;color:#9fb4d2;line-height:1.6;font-size:13px;}
+    .footer-title{font-weight:700;color:#ffffff;margin-top:12px;font-size:14px;}
+    .footer-address p{margin-top:10px;}
+    .footer-brand p{font-size:12px;color:#8aa6d4;margin-top:8px;}
+    .footer-bottom{margin-top:32px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#9fb4d2;font-size:13px;}
+    .footer-bottom p{margin:0;}
+    @media(max-width:980px){.footer-grid{grid-template-columns:repeat(2,minmax(160px,1fr));gap:18px;}}
+    @media(max-width:680px){.footer-grid{grid-template-columns:1fr;gap:16px;}}
+    @media(max-width:1100px){.hero{grid-template-columns:1fr 360px}.grid-3{grid-template-columns:repeat(2,1fr)}.testimonials{grid-template-columns:repeat(2,1fr)}.jobs-grid{grid-template-columns:1fr}}
+    @media(max-width:780px){.nav ul{display:none}.hero{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}.stats{flex-direction:column}}
+
+
+ 
+    
+ 
+
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(5,12,30,0.85), rgba(5,12,30,0.6));backdrop-filter:blur(6px);transition: background .25s ease, box-shadow .25s ease;}
+    header:hover{box-shadow:0 18px 40px rgba(0,0,0,0.18);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 30px;border-top:3px solid rgba(74,120,240,0.04)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:84px;height:34px;background:#fff;border-radius:6px;padding:4px;color:#071026;font-weight:700;display:flex;align-items:center;justify-content:center}
+    nav ul{Display:flex;gap:28px;list-style:none;margin:0;padding:0}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:700;letter-spacing:0.6px;position:relative;transition:color .3s ease, transform .3s ease;}
+    nav a::after{content:'';position:absolute;left:50%;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,#5b9cff,#ff5f85);border-radius:999px;transform:translateX(-50%);transition:width .3s ease, opacity .3s ease;opacity:0;}
+    nav a:hover{color:#fff;transform:translateY(-2px);}
+    nav a:hover::after{width:calc(100% + 8px);opacity:1;}
+    .cta{background:linear-gradient(90deg,#2b6df6,#7a4bff);padding:10px 18px;border-radius:12px;color:white;font-weight:700;box-shadow:0 6px 18px rgba(43,109,246,0.18)}
+    a { color: inherit; }
+    .page-wrapper {  margin: 0 auto; padding: 0 24px 48px; }
+
+      .top-header{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      height:58px;
+      padding:0 20px;
+      gap:16px;
+      position:sticky;
+      top:0;
+      z-index:60;
+    }
+
+    /* LEFT SIDE */
+    .left-side{
+      display:flex;
+      align-items:center;
+      background:#2444a6;
+      height:100%;
+      padding:0 18px;
+      gap:14px;
+      flex:0 0 auto;
+    
+    
+      padding-right:30px ;
+    }
+
+    .license{
+      color:#fff;
+      font-size:13px;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .license-label{
+      display:flex;
+      align-items:center;
+      gap:1px;
+      font-size: 11px;
+    }
+
+    .license-number{
+      color:#f3c65e;
+      font-weight:700;
+      white-space:nowrap;
+      font-size: 11px;
+    }
+
+    .inquire-btn{
+      text-decoration:none;
+      background:linear-gradient(to right,#ff4f87,#ff6b6b);
+      color:#fff;
+      padding:5px 15px;
+      border-radius:7px;
+      font-weight:600;
+      font-size:12px;
+      transition:.3s;
+    }
+
+    .inquire-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    /* CENTER */
+    .logo-section{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex:0 0 auto;
+      padding-left:10px;
+    }
+
+    .logo-box{
+      width:112px;
+      height:46px;
+      background-color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      border:none;
+    }
+
+    .logo-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border:none;
+    }
+
+    .company-name h1{
+      color:#fff;
+      font-size:16px;
+      font-family: Georgia, serif;
+      font-weight:700;
+    }
+
+    .company-name p{
+      color:#c3a75e;
+      letter-spacing:1px;
+      font-size:9px;
+      margin-top:3px;
+      font-weight:750;
+    }
+
+    /* NAVIGATION */
+    nav{
+      display:flex;
+      align-items:center;
+      gap:32px;
+      margin-left:auto;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#d8d8d8;
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:1px;
+      position:relative;
+      transition:color .3s ease, transform .3s ease;
+    }
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:50%;
+      bottom:-6px;
+      width:0;
+      height:2px;
+      background:linear-gradient(90deg,#5b9cff,#ff5f85);
+      border-radius:999px;
+      transform:translateX(-50%);
+      transition:width .3s ease, opacity .3s ease;
+      opacity:0;
+    }
+
+    nav a:hover{
+      color:#fff;
+      transform: translateY(-2px);
+    }
+    nav a:hover::after{
+      width:calc(100% + 8px);
+      opacity:1;
+    }
+
+    .divider{
+      width:1px;
+      height:32px;
+      background:rgba(255,255,255,.2);
+    }
+
+    .contact-btn{
+      text-decoration:none;
+      background:linear-gradient(to right,#3762ff,#ff5d8f);
+      color:#fff;
+      padding:7px 9px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:12px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1200px){
+      nav{
+        gap:20px;
+      }
+
+      .company-name{
+        display:none;
+      }
+    }
+
+    @media(max-width:992px){
+      .top-header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:20px;
+      }
+
+      .left-side{
+        width:100%;
+        justify-content:center;
+        min-width:unset;
+        padding:20px;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+
+    /* About image (right column) */
+    .about-image img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+    @media(max-width:780px){
+      .about-grid{grid-template-columns:1fr !important}
+    }
+    .stats-section{
+    width:100%;
+    padding:60px 80px;
+    background:linear-gradient(to right,#02103d,#000b2f,#00071d);
+}
+
+/* CONTAINER */
+.stats-container{
+    display:flex;
+    justify-content:left;
+    align-items:left;
+    margin-left: 90px;
+    gap:70px;
+}
+
+/* ITEM */
+.stat-item{
+    display:flex;
+    flex-direction:column;
+    position:relative;
+}
+
+/* NUMBER */
+.stat-item h1{
+    font-family:'Inter', Arial, sans-serif;
+    font-size:30px;
+    font-weight:700;
+    color:#e7cf9b;
+    line-height:1;
+}
+
+/* TEXT */
+.stat-item p{
+    color:#7f8499;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-top:8px;
+}
+
+/* VERTICAL LINE */
+.stat-item::after{
+    content:'';
+    position:absolute;
+    right:-35px;
+    top:50%;
+    transform:translateY(-50%);
+    width:1px;
+    height:65px;
+    background:rgba(255,255,255,0.15);
+}
+
+.stat-item:last-child::after{
+    display:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .stats-container{
+        flex-wrap:wrap;
+        gap:40px;
+    }
+
+    .stat-item::after{
+        display:none;
+    }
+
+    .stat-item h1{
+        font-size:45px;
+    }
+
+    .stat-item p{
+        font-size:16px;
+    }
+}
+
+  .baner-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background-image: url('job.webp');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.baner-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(16, 52, 94, 0.7);
+    z-index: 1;
+}
+
+.baner-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.sub-heading {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.main-heading {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    max-width: 1000px;
+}
+
+.inquire-btn {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border-radius: 12px;
+}
+
+.inquire-btn:hover {
+    background-color: #b71c1c;
+}
+
+@media(max-width:768px){
+    .main-heading { font-size: 32px; }
+    .sub-heading { font-size: 16px; }
+    .inquire-btn { padding: 12px 24px; font-size: 14px; }
+    .baner-container { height: auto; padding: 80px 20px; }
+}
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease-out, transform .7s ease-out;
+      will-change: opacity, transform;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll,
+      .animate-on-scroll.visible {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    .card,
+    .job-card,
+    .testimonial,
+    .story-card,
+    .section-panel,
+    .glass,
+    .branch-card,
+    .info-card,
+    .form-card,
+    .logo-box,
+    .baner-container,
+    .about-grid,
+    .contact-card {
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+      will-change: transform, box-shadow;
+    }
+
+    .card:hover,
+    .job-card:hover,
+    .testimonial:hover,
+    .story-card:hover,
+    .section-panel:hover,
+    .glass:hover,
+    .branch-card:hover,
+    .info-card:hover,
+    .form-card:hover,
+    .logo-box:hover,
+    .baner-container:hover,
+    .about-grid:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.22);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+  <div class="top-header">
+
+    <div class="left-side">
+      <div class="license">
+        <div class="license-label">💻 DMW License No.:</div>
+        <div class="license-number">DMW-614-LB-05152025-R</div>
+      </div>
+
+      <a href="#" class="inquire-btn">INQUIRE NOW</a>
+    </div>
+
+    <div class="logo-section">
+      <div class="logo-box">
+        <img src="Job Connection Logo.png" alt="Logo">
+      </div>
+
+      <div class="company-name">
+        <h1>JobConnections</h1>
+        <p>INTERNATIONAL MANPOWER SERVICES</p>
+      </div>
+    </div>
+   <!-- RIGHT -->
+    <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="branches.html">BRANCHES</a>
+    <a href="services.html">SERVICES</a>
+    <a href="contact.html">CONTACT</a>
+
+      <div class="divider"></div>
+
+      <a href="Request.html" class="contact-btn">REQUEST ASSISTANCE</a>
+    </nav>
+
+  </div>
+</header>
+  <main>
+    <div class="container hero animate-on-scroll">
+      <div class="hero-left">
+        <div style="display:inline-block;background:rgba(21, 40, 78, 0.986);padding:8px 14px;border-radius:999px;color:var(--blue);font-weight:600;font-size:12px;margin-bottom:12px; height: 28PX;">DMW-LICENSED GLOBAL RECRUITMENT AGENCY</div>
+        <h1>The <span class="accent">Job Connections International</span><br/>Manpower Services,<br>Inc.</h1>
+        <p style="margin-top:18px;max-width:680px;color:var(--muted);font-size:16px;line-height:1.8">We connect talented Filipino professionals with world-class <br>opportunities around the globe. A land-based staffing and<br>recruitment firm established since December 2006.</p>
+        <div class="hero-ctas">
+          <button class="btn">BROWSE OPEN JOBS →</button>
+          <button class="btn outline">LEARN MORE</button>
+        </div>
+      </div>
+
+      <aside class="glass">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="featured-title">Featured Opportunities</div>
+
+        </div>
+        <div class="job-list">
+          <div class="job-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="11" rx="2"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+              </svg>
+            </div>
+            <div class="meta"><strong>Domestic Helper</strong><div style="font-size:11px;color:var(--muted)">The Oasis at Death Valley</div></div>
+            <a href="#jobs" class="tag">Open</a>
+          </div>
+
+          <div class="job-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="11" rx="2"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+              </svg>
+            </div>
+            <div class="meta"><strong>Nanny</strong><div style="font-size:11px;color:var(--muted)">International Hospital</div></div>
+            <a href="#jobs" class="tag">Open</a>
+          </div>
+
+        
+    <div class="job-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="11" rx="2"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+              </svg>
+            </div>
+            <div class="meta"><strong>Care Giver</strong><div style="font-size:11px;color:var(--muted)">International Hospital</div></div>
+            <a href="#jobs" class="tag">Open</a>
+          </div>
+        
+        </div>
+        <div style="margin-top:18px;text-align:center;color:rgba(255,255,255,0.2);font-size:10px; letter-spacing: 1px;">Licensed by DMW Philippines · DMW-614-LB-05152025-R</div>
+      </aside>
+    </div>
+
+<div class="container-hero">
+    <div class="stats-container">
+
+        <div class="stat-item">
+            <h1><span class="stat-number" data-target="18">0</span>+</h1>
+            <p>Years Active</p>
+        </div>
+
+        <div class="stat-item">
+            <h1><span class="stat-number" data-target="500">0</span>+</h1>
+            <p>Placements</p>
+        </div>
+
+        <div class="stat-item">
+            <h1><span class="stat-number" data-target="15">0</span>+</h1>
+            <p>Countries</p>
+        </div>
+
+        <div class="stat-item">
+            <h1><span class="stat-number" data-target="4">0</span></h1>
+            <p>Branches</p>
+        </div>
+
+    </div>
+  </div>
+
+    <section id="about" class="animate-on-scroll">
+      <div class="container">
+        <div class="about-grid" style="display:grid;grid-template-columns:1fr 420px;gap:18px;background:#ECECEC;border:1px solid rgba(0,0,0,0.08);border-radius:24px;padding:32px;box-shadow:0 20px 40px rgba(0,0,0,0.08)">
+          <div style="max-width:760px">
+            <div style="font-family:'Inter', Arial, sans-serif;font-size:36px;color:#07112b;font-weight:700;margin-bottom:14px">Empowering Global
+Connections,
+One Job at a Time</div>
+            <p style="color:#4b5563;font-size:16px;line-height:1.8;margin-bottom:18px">At The JobConnections International Manpower Services Inc, we
+believe that the right job can change a person's life. That's why
+we're dedicated to connecting talented individuals with top
+companies around the world.</p>
+           
+          </div>
+          <div class="about-image">
+            <img src="myimageupscaler_quick_Screenshot 2026-05-19 014034.png" alt="JobConnections office front" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="animate-on-scroll">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:26px"><h2 style="font-family:'Inter', Arial, sans-serif;font-size:40px;margin:6px 0">Our Values, Your Success:
+The JobConnections Promise</h2><p style="color:var(--muted)">Global Recruitment Expertss</p></div>
+        <div class="grid-3">
+          <div class="card"><img src="https://images.unsplash.com/photo-1506765515384-028b60a970df?q=80&w=1200&auto=format&fit=crop" alt="" style="width:100%;height:160px;border-radius:12px;object-fit:cover;margin-bottom:12px"><h3 style="margin:0 0 8px;color:var(--accent)">Integrity</h3><p style="color:var(--muted)">We operate with transparency, honesty, and accountability in everything we do. Trust is built on integrity, and we uphold the highest ethical standards so clients, candidates, and employees can rely on us to act with fairness and respect.</p></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="" style="width:100%;height:160px;border-radius:12px;object-fit:cover;margin-bottom:12px"><h3 style="margin:0 0 8px;color:var(--accent)">Empowerment</h3><p style="color:var(--muted)">We empower our clients, candidates, and employees to achieve their goals and reach their full potential by providing the tools, resources, and support needed to unlock human potential and drive business success.</p></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="" style="width:100%;height:160px;border-radius:12px;object-fit:cover;margin-bottom:12px"><h3 style="margin:0 0 8px;color:var(--accent)">Excellence</h3><p style="color:var(--muted)">We're committed to delivering exceptional services that meet the highest standards of quality and professionalism. Our goal is to exceed expectations, innovate continuously, and set new benchmarks for excellence in the industry.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="jobs">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:26px">
+          <h2 style="font-family:'Inter', Arial, sans-serif;font-size:40px;margin:6px 0">Featured Job Openings</h2>
+          <p style="color:var(--muted)">Global Recruitment Experts</p>
+        </div>
+        <div class="jobs-grid">
+          <div class="job-card">
+            <div class="image-wrap">
+              <img src="house keeper.png" alt="Housekeeping Aid role">
+              <div class="badge">Hospitality</div>
+              <div class="status-badge">Hiring</div>
+            </div>
+            <div class="body">
+              <h4>Housekeeping Aid</h4>
+              <div class="meta-row"></div>
+              <p>The position of a Housekeeper demands continuous walking, standing, bending, stooping, kneeling, lifting, pulling, and pushing. The work involves maintaining cleanliness, organizing household areas, performing laundry, changing linens, and ensuring a clean, safe, and comfortable living environment for clients or guests.</p>
+              <div class="job-actions"><button class="small-btn apply" onclick="window.location.href='contact.html'">APPLY NOW →</button><button class="small-btn details">View Details</button></div>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="image-wrap">
+              <img src="care giver.png" alt="Housekeeping Aid role">
+              <div class="badge">Healthcare</div>
+              <div class="status-badge">Hiring</div>
+            </div>
+            <div class="body">
+              <h4>Care giver</h4>
+              <div class="meta-row"></div>
+              <p>The position of a Caregiver demands continuous walking, standing, bending, stooping, kneeling, lifting, pulling, and pushing. The work involves assisting clients with daily living activities, providing personal care, monitoring well-being, and ensuring a safe, clean, and comfortable environment for the patient or elderly individual.</p>
+              <div class="job-actions"><button class="small-btn apply" onclick="window.location.href='contact.html'">APPLY NOW →</button><button class="small-btn details">View Details</button></div>
+            </div>
+          </div>
+          <div class="job-card">
+            <div class="image-wrap">
+              <img src="nanny.png" alt="Nurse role">
+              <div class="badge">Healthcare</div>
+              <div class="status-badge">Hiring</div>
+            </div>
+            <div class="body">
+              <h4>Nanny</h4>
+              <div class="meta-row"></div>
+              <p>The position of a Nanny demands continuous walking, standing, bending, stooping, kneeling, lifting, pulling, and pushing. The work involves caring for children, assisting with daily routines, preparing meals, maintaining cleanliness in child-related areas, and ensuring a safe, nurturing, and comfortable environment for the child.</p>
+              <div class="job-actions"><button class="small-btn apply" onclick="window.location.href='contact.html'">APPLY NOW →</button><button class="small-btn details">View Details</button></div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="story-section animate-on-scroll">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="story-eyebrow">Where Expertise Meets Passion: Your Recruitment Partner</div>
+          <h2>A Legacy of Excellence: The JobConnections Story</h2>
+          <p>JobConnections has been a leader in recruitment, driven by a passion for innovation, excellence, and personalized service. Our story is one of integrity, partnership, and a commitment to empowering people and businesses to reach their full potential.</p>
+          <div class="story-image">
+            <img src="boj.png" alt="JobConnections team">
+          </div>
+        </div>
+        <div class="story-right">
+          <div class="story-card">
+            <h3>Personalized Recruitment Solutions</h3>
+            <p>At JobConnections, we understand that every business is unique. We offer solutions tailored to your specific needs, so you receive candidates who fit your culture, goals, and hiring requirements.</p>
+          </div>
+          <div class="story-card">
+            <h3>Proven Track Record of Success</h3>
+            <p>JobConnections has a proven record of delivering exceptional results. Our experienced recruiters identify and attract top talent quickly and efficiently, helping your business move forward.</p>
+          </div>
+          <div class="story-card">
+            <h3>Candidate Experience Guarantee</h3>
+            <p>We deliver an exceptional candidate experience with timely communication, personalized attention, and respectful support throughout the hiring process.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div style="text-align:center;margin-bottom:26px"><h2 style="font-family:'Inter', Arial, sans-serif;font-size:40px;margin:6px 0">Success Stories</h2><p style="color:var(--muted)">Hear from our candidates and employer partners.</p></div>
+        <div class="testimonials">
+          <div class="testimonial"><div style="color:var(--blue);font-size:16px;margin-bottom:8px">★★★★★</div><p style="font-style:italic">"JobConnections made the entire overseas application process seamless."</p><div style="margin-top:12px;font-weight:700">Maria A.<div style="font-size:13px;color:var(--muted)">Nurse, deployed to Middle East</div></div></div>
+          <div class="testimonial"><div style="color:var(--blue);font-size:16px;margin-bottom:8px">★★★★★</div><p style="font-style:italic">"As an employer, I've hired through many agencies. JobConnections consistently delivers qualified candidates."</p><div style="margin-top:12px;font-weight:700">Robert C.<div style="font-size:13px;color:var(--muted)">HR Director, International Resort</div></div></div>
+          <div class="testimonial"><div style="color:var(--blue);font-size:16px;margin-bottom:8px">★★★★★</div><p style="font-style:italic">"They secured me a position I never thought possible."</p><div style="margin-top:12px;font-weight:700">Jose D.<div style="font-size:13px;color:var(--muted)">BioProcess Engineer, placed overseas</div></div></div>
+        </div>f
+      </div>
+    </section>
+
+    <div class="success-cta animate-on-scroll">
+      <div class="success-cta-content">
+        <small>Take the First Step</small>
+        <h2>Get Instant Access to Top Talent – Inquire Today:</h2>
+        <button class="cta-btn" onclick="window.location.href='contact.html'">INQUIRE NOW</button>
+      </div>
+    </div>
+<br><br><br><br><br><br><br><br>
+   
+
+   <script>
+    // Sticky header shadow
+    (function(){
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', ()=>{
+        if(window.scrollY>20) header.style.boxShadow='0 6px 24px rgba(2,6,23,0.6)';
+        else header.style.boxShadow='none';
+      })
+    })();
+
+    // Simple testimonial rotation (if you want to auto-rotate)
+    (function(){
+      // placeholder for enhancement
+    })();
+
+    // Contact form handler
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const fd = new FormData(this);
+        const data = Object.fromEntries(fd.entries());
+        console.log('Contact form submitted', data);
+        alert('Message logged to console (demo). Thank you!');
+        this.reset();
+      });
+    }
+
+    // Animated stats counters
+    (function(){
+      const counters = document.querySelectorAll('.stat-number');
+      if (!counters.length) return;
+
+      const animateCounter = (counter) => {
+        const target = parseInt(counter.dataset.target, 10) || 0;
+        const suffix = counter.dataset.suffix || '';
+        const duration = 1600;
+        const start = performance.now();
+
+        const step = (timestamp) => {
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const value = Math.floor(progress * target);
+          counter.textContent = value + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            counter.textContent = target + suffix;
+          }
+        };
+
+        requestAnimationFrame(step);
+      };
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.4});
+
+      counters.forEach(counter => {
+        counter.textContent = '0';
+        observer.observe(counter);
+      });
+    })();
+
+    // Simple particle overlay (small decorative dots)
+    (function(){
+      const canvas = document.createElement('canvas');
+      canvas.style.position='fixed';canvas.style.left=0;canvas.style.top=0;canvas.style.width='100%';canvas.style.height='100%';canvas.style.pointerEvents='none';canvas.style.zIndex=5;document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+      resize();window.addEventListener('resize',resize);
+      const dots = Array.from({length:60}).map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+0.4,dx:(Math.random()-0.5)*0.3,dy:(Math.random()-0.5)*0.3}));
+      function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(255,255,255,0.06)';dots.forEach(d=>{d.x+=d.dx;d.y+=d.dy;if(d.x<0)d.x=canvas.width;if(d.x>canvas.width)d.x=0;if(d.y<0)d.y=canvas.height;if(d.y>canvas.height)d.y=0;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(draw)}
+      draw();
+    })();
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const items = document.querySelectorAll('.animate-on-scroll');
+      if (!items.length) return;
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      items.forEach(item => observer.observe(item));
+    });
+  </script>
+
+  <footer class="footer animate-on-scroll">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Job Connection Logo.png" alt="JobConnections Logo">
+        <p>Developed by Yaramay 2026</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <p>Opening Hours: Monday – Friday 8am – 9pm</p>
+        <p>Branch Manager: Jowena Mendaros Mauricio</p>
+      
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <p><a href="mailto:contact@thejobconnections.xyz" style="color:var(--muted);text-decoration:none;">Email: contact@thejobconnections.xyz</a></p>
+        <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Landline: +63 883 238 7377</a></p>
+         <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Globe: 0953 855 3674</a></p>
+          <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Smart: 0968 685 0420</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Address</div>
+        <p>No. 82 Door C Gordiel Bldg., Corrales Ave., Cagayan De Oro City</p>
+        <p>Tubod Lanao Branch: AAQ Bldg., Crossing Tubod, Lanao Del Norte</p>
+        <p>Bayugan Agusan Del Sur: 2F, QuireQuire Bldg., P-3, Taglatawan, Bayugan City, Agusan Del Sur
+          <p>Talisay, Cebu: Dor #2 and #3, 2F Gee Ann Square Mall, Nonoc Tabunok, Talisay City, Cebu</p>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The JobConnections International Manpower Services, Inc. All rights reserved.</p>
+      <p>Developed with care for Filipino workers worldwide.</p>
+    </div>
+  </footer>
+</body>
+</html>

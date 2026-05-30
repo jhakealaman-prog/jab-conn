@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Complaint Form | 1015 Brilliant Minds Inc.</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Montserrat -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e4e2e2",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#410002",
+                      "surface-container": "#eeeeee",
+                      "inverse-surface": "#2f3131",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#5f6161",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#ffd4ce",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#930009",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#1a1c1c",
+                      "surface-tint": "#bf0612",
+                      "on-error-container": "#93000a",
+                      "primary": "#99000a",
+                      "background": "#f9f9f9",
+                      "inverse-on-surface": "#f0f1f1",
+                      "tertiary-container": "#616161",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "secondary-container": "#dcdddd",
+                      "tertiary": "#494949",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "on-tertiary-fixed-variant": "#464747",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface": "#1a1c1c",
+                      "on-surface-variant": "#5d3f3c",
+                      "surface-container-highest": "#e2e2e2",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "primary-fixed": "#ffdad5",
+                      "surface-container-low": "#f3f3f4",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "primary-container": "#c40d15",
+                      "primary-fixed-dim": "#ffb4ab",
+                      "secondary": "#5d5f5f",
+                      "surface-container-high": "#e8e8e8",
+                      "outline-variant": "#e6bdb8",
+                      "on-tertiary-container": "#dedddc",
+                      "inverse-primary": "#ffb4ab",
+                      "surface": "#f9f9f9",
+                      "surface-bright": "#f9f9f9",
+                      "outline": "#916f6b",
+                      "surface-dim": "#dadada",
+                      "secondary-fixed": "#e2e2e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "container-max-width": "900px",
+                      "margin-page": "40px",
+                      "stack-sm": "8px",
+                      "stack-md": "24px",
+                      "form-group-gap": "20px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Montserrat"],
+                      "nav-link": ["Montserrat"],
+                      "label-bold": ["Montserrat"],
+                      "headline-sub": ["Montserrat"],
+                      "display-header": ["Montserrat"],
+                      "body-md": ["Montserrat"],
+                      "body-lg": ["Montserrat"],
+                      "headline-main": ["Montserrat"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "nav-link": ["16px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "label-bold": ["14px", {"lineHeight": "18px", "fontWeight": "700"}],
+                      "headline-sub": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                      "display-header": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-main": ["28px", {"lineHeight": "34px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .form-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .submit-btn-shadow {
+            box-shadow: 0 4px 14px rgba(153, 0, 10, 0.4);
+        }
+
+        /* Header Styles */
+        header{
+          width:100%;
+          background:linear-gradient(to right,#0a1b4d,#020d2b);
+          border-top:2px solid #3247b5;
+          position:sticky;
+          top:0;
+          z-index:50;
+        }
+
+        .top-header{
+          display:flex;
+          align-items:center;
+          justify-content:flex-start;
+          height:58px;
+          padding:0 20px;
+          gap:16px;
+          position:sticky;
+          top:0;
+          z-index:60;
+        }
+
+        /* LEFT SIDE */
+        .left-side{
+          display:flex;
+          align-items:center;
+          background:#2444a6;
+          height:100%;
+          padding:0 18px;
+          gap:14px;
+          flex:0 0 auto;
+          padding-right:30px ;
+        }
+
+        .license{
+          color:#fff;
+          font-size:13px;
+          font-weight:600;
+          display:flex;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+        }
+
+        .license-label{
+          display:flex;
+          align-items:center;
+          gap:1px;
+          font-size: 11px;
+        }
+
+        .license-number{
+          color:#f3c65e;
+          font-weight:700;
+          white-space:nowrap;
+          font-size: 11px;
+        }
+
+        .inquire-btn{
+          text-decoration:none;
+          background:linear-gradient(to right,#ff4f87,#ff6b6b);
+          color:#fff;
+          padding:5px 15px;
+          border-radius:7px;
+          font-weight:600;
+          font-size:12px;
+          transition:.3s;
+        }
+
+        .inquire-btn:hover{
+          transform:translateY(-2px);
+        }
+
+        /* CENTER */
+        .logo-section{
+          display:flex;
+          align-items:center;
+          gap:16px;
+          flex:0 0 auto;
+          padding-left:10px;
+        }
+
+        .logo-box{
+          width:112px;
+          height:46px;
+          background-color:white;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          overflow:hidden;
+          border:none;
+        }
+
+        .logo-box img{
+          width:100%;
+          height:100%;
+          object-fit:contain;
+          border:none;
+        }
+
+        .company-name h1{
+          color:#fff;
+          font-size:16px;
+          font-family: Georgia, serif;
+          font-weight:700;
+        }
+
+        .company-name p{
+          color:#c3a75e;
+          letter-spacing:1px;
+          font-size:9px;
+          margin-top:3px;
+          font-weight:750;
+        }
+
+        /* NAVIGATION */
+        nav{
+          display:flex;
+          align-items:center;
+          gap:32px;
+          margin-left:auto;
+        }
+
+        nav a{
+          text-decoration:none;
+          color:#d8d8d8;
+          font-weight:700;
+          font-size:13px;
+          letter-spacing:1px;
+          position:relative;
+          transition:color .3s ease, transform .3s ease;
+        }
+        nav a::after{
+          content:'';
+          position:absolute;
+          left:50%;
+          bottom:-6px;
+          width:0;
+          height:2px;
+          background:linear-gradient(90deg,#5b9cff,#ff5f85);
+          border-radius:999px;
+          transform:translateX(-50%);
+          transition:width .3s ease, opacity .3s ease;
+          opacity:0;
+        }
+
+        nav a:hover{
+          color:#fff;
+          transform: translateY(-2px);
+        }
+        nav a:hover::after{
+          width:calc(100% + 8px);
+          opacity:1;
+        }
+
+        .divider{
+          width:1px;
+          height:32px;
+          background:rgba(255,255,255,.2);
+        }
+
+        .contact-btn{
+          text-decoration:none;
+          background:linear-gradient(to right,#3762ff,#ff5d8f);
+          color:#fff;
+          padding:7px 9px;
+          border-radius:10px;
+          font-weight:700;
+          font-size:12px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1200px){
+          nav{
+            gap:20px;
+          }
+
+          .company-name{
+            display:none;
+          }
+        }
+
+        @media(max-width:992px){
+          .top-header{
+            flex-direction:column;
+            height:auto;
+            padding:20px;
+            gap:20px;
+          }
+
+          .left-side{
+            width:100%;
+            justify-content:center;
+            min-width:unset;
+            padding:20px;
+          }
+
+          nav{
+            flex-wrap:wrap;
+            justify-content:center;
+          }
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<header>
+  <div class="top-header">
+
+    <div class="left-side">
+      <div class="license">
+        <div class="license-label">💻 DMW License No.:</div>
+        <div class="license-number">DMW-614-LB-05152025-R</div>
+      </div>
+
+      <a href="contact.html" class="inquire-btn">INQUIRE NOW</a>
+    </div>
+
+    <div class="logo-section">
+      <div class="logo-box">
+        <img src="Job Connection Logo.png" alt="Logo">
+      </div>
+
+      <div class="company-name">
+        <h1>JobConnections</h1>
+        <p>INTERNATIONAL MANPOWER SERVICES</p>
+      </div>
+    </div>
+   <!-- RIGHT -->
+    <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="branches.html">BRANCHES</a>
+    <a href="services.html">SERVICES</a>
+    <a href="contact.html">CONTACT</a>
+
+      <div class="divider"></div>
+
+      <a href="contact.html" class="contact-btn">Request Asssistance</a>
+    </nav>
+
+  </div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex justify-center items-start py-12 px-4 md:px-0 mt-8">
+<div class="w-full max-w-[900px] bg-white rounded-xl form-shadow p-10">
+<!-- Form Header -->
+<div class="mb-8 border-b border-surface-container pb-6">
+<h1 class="font-headline-main text-headline-main text-primary mb-2">Complaint Form</h1>
+<p class="font-headline-sub text-headline-sub text-secondary">Submit your complaint. All fields marked with * are required.</p>
+</div>
+<form class="space-y-8" onsubmit="event.preventDefault(); alert('Complaint submitted successfully');">
+<!-- Section 1: Agency & Personal Info -->
+<div class="space-y-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">person</span>
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Agency &amp; Personal Info</h2>
+</div>
+<div class="grid grid-cols-1 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Foreign Recruitment Agency *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Agency name" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">OFW's Full Name *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Full name" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Gender *</label>
+<select class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all appearance-none bg-white" required="">
+<option disabled="" selected="" value="">Select</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Birthdate *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" required="" type="date"/>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Occupation *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Occupation" required="" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Identification -->
+<div class="space-y-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">badge</span>
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Identification</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Nation ID *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="National ID" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Passport No. *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Passport no." required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">E-mail *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="you@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Section 3: Contact Details -->
+<div class="space-y-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">contact_phone</span>
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Contact Details</h2>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Contact Person *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Contact person" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-form-group-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Primary Contact *</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Phone or mobile" required="" type="tel"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Secondary Contact</label>
+<input class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Optional" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold">Address Abroad *</label>
+<textarea class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none" placeholder="Address abroad" required="" rows="3"></textarea>
+</div>
+</div>
+<!-- Section 4: The Complaint -->
+<div class="space-y-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">description</span>
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">The Complaint</h2>
+</div>
+<div class="flex justify-start mb-2">
+<button class="bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-bold py-2 px-6 rounded-lg transition-colors flex items-center gap-2 text-sm" type="button">
+<span class="material-symbols-outlined text-lg">my_location</span>
+                            Use my location
+                        </button>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-bold text-label-bold">Complaint * (max 10,000 characters)</label>
+<span class="text-label-sm text-secondary">0 / 10,000 characters</span>
+</div>
+<textarea class="w-full p-3 border border-outline rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none" placeholder="Please describe your complaint in detail..." required="" rows="6"></textarea>
+</div>
+</div>
+<!-- Section 5: Evidence -->
+<div class="space-y-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">attach_file</span>
+<h2 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Evidence</h2>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg border-2 border-dashed border-outline-variant text-center">
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-4xl text-secondary">cloud_upload</span>
+<div class="flex flex-col gap-1">
+<label class="font-label-bold text-label-bold">Image Evidence</label>
+<p class="text-label-sm text-secondary">Optional, max 3 files: JPEG, PNG, GIF, WebP; 5MB each</p>
+</div>
+<input class="hidden" id="file-upload" multiple="" type="file"/>
+<button class="bg-white border border-outline py-2 px-6 rounded-lg font-label-bold hover:bg-surface-bright transition-colors" onclick="document.getElementById('file-upload').click()" type="button">Choose Files</button>
+<span class="text-label-sm text-on-surface-variant mt-2" id="file-name">No file chosen</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col md:flex-row justify-end items-center gap-4 pt-10">
+<button class="w-full md:w-auto px-10 py-4 bg-surface-container text-on-secondary-container font-headline-sub rounded-lg hover:bg-surface-container-high transition-colors" type="button">
+                        Cancel
+                    </button>
+<button class="w-full md:w-auto px-12 py-4 bg-primary text-on-primary font-headline-main rounded-lg submit-btn-shadow hover:bg-primary-container transition-all active:scale-95" type="submit">
+                        Submit Complaint
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+
+<script>
+        // Simple File Input Display Update
+        document.getElementById('file-upload')?.addEventListener('change', function(e) {
+            const fileNameDisplay = document.getElementById('file-name');
+            if (this.files.length > 0) {
+                fileNameDisplay.textContent = this.files.length === 1 
+                    ? this.files[0].name 
+                    : `${this.files.length} files selected`;
+            } else {
+                fileNameDisplay.textContent = 'No file chosen';
+            }
+        });
+    </script>
+
+<!-- Footer -->
+<footer class="footer animate-on-scroll">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="Job Connection Logo.png" alt="JobConnections Logo">
+        <p>Developed by Yaramay 2026</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <p>Opening Hours: Monday – Friday 8am – 9pm</p>
+        <p>Branch Manager: Jowena Mendaros Mauricio</p>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <p><a href="mailto:contact@thejobconnections.xyz" style="color:var(--muted);text-decoration:none;">Email: contact@thejobconnections.xyz</a></p>
+        <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Landline: +63 883 238 7377</a></p>
+         <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Globe: 0953 855 3674</a></p>
+          <p><a href="tel:+638832387377" style="color:var(--muted);text-decoration:none;">Smart: 0968 685 0420</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Address</div>
+        <p>No. 82 Door C Gordiel Bldg., Corrales Ave., Cagayan De Oro City</p>
+        <p>Tubod Lanao Branch: AAQ Bldg., Crossing Tubod, Lanao Del Norte</p>
+        <p>Bayugan Agusan Del Sur: 2F, QuireQuire Bldg., P-3, Taglatawan, Bayugan City, Agusan Del Sur
+          <p>Talisay, Cebu: Dor #2 and #3, 2F Gee Ann Square Mall, Nonoc Tabunok, Talisay City, Cebu</p>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The JobConnections International Manpower Services, Inc. All rights reserved.</p>
+      <p>Developed with care for Filipino workers worldwide.</p>
+    </div>
+  </footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const items = document.querySelectorAll('.animate-on-scroll');
+    if (!items.length) return;
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    items.forEach(item => observer.observe(item));
+  });
+</script>
+</body></html>
